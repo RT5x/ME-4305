@@ -1,9 +1,9 @@
 ## ME 4305 Term Project | Fall 2026
 Author: Adam Ghatta
 
-System firmware, drivers, and calibration files for a small differential drive line-sensing robot utilizing the STM-32 Nucleo MCU. 
+System firmware, drivers, and calibration files for a small differential drive line-sensing robot utilizing the STM-32 Nucleo MCU and external sensors for obstacle avoidance and autonomous navigation. 
 
-Last Update: December 11, 2026
+Last Update: December 12, 2026
 
 Link to project portfolio website: <INSERT LINK TO GITHUB PAGES SITE>
 
@@ -13,16 +13,16 @@ This project focuses on the development and programming of a small differential-
 
 ## Hardware and MCU Wiring
 
-The Romi robot includes an STM32 Nucleo development board, which features an ARM-based microprocessor, multiple general-purpose digital I/O pins, timers, PWM control, and supports both I2C & SPI communication protocols for interfacing with peripheral devices. Two DC gearmotors were used with Texas Instruments DRV8838 motor drivers for motor PWM control. Two magnetic encoders with 3-pole-pair magnetic discs and Hall effect sensors provide 12 counts per revolution (CPR) resolution for the rotation of the motor before the gear reduction. Analog outputs from a 13-Channel, 4mm Pitch QTR-HD-13A Reflectance Sensor Array [Pololu robotics] were connected to STM32 Nucleo ADC input pins for sensing reflectance changes between black and white lines. The Bosch BNO055 IMU is used to collect data for 3D angular velocity, orientation, and acceleration. The HC-SR04 ultrasonic sensor is used for detecting distance to the wall in the parking garage.
+The Romi robot includes an STM32 Nucleo development board, which features an ARM-based microprocessor, multiple general-purpose digital I/O pins, timers, PWM control, and supports both I2C & SPI communication protocols for interfacing with peripheral devices. Two DC gearmotors with Texas Instruments DRV8838 motor drivers were used with PWM control for chassis motion. Two magnetic encoders with 3-pole-pair magnetic discs and Hall effect sensors provide 12 counts per revolution (CPR) resolution for the rotation of the motor before the gear reduction. Analog outputs from a 13-Channel, 4mm Pitch QTR-HD-13A Reflectance Sensor Array [Pololu robotics] were connected to STM32 Nucleo ADC input pins for sensing reflectance changes between black and white lines. The Bosch BNO055 IMU is used to collect data for 3D angular velocity, orientation, and acceleration. The HC-SR04 ultrasonic sensor was implemented to detect distance to the wall for obstacle avoidance in the parking garage.
 The most recent wiring for MCU GPIO pins and peripheral devices can be found here:
 https://cpslo-my.sharepoint.com/:x:/g/personal/aghatta_calpoly_edu/IQDVM8GvdNa3Rbg65H17sf7KAY-dcKs4VrpVhZdf6ycKp9g?e=gZIc0P
 
 ## Checkpoint Identifier
 The latest checkpoint for the working code can be found under the following Git commit:
-- Commit: `6bd7923` as of 12/11/26
+- Commit: `721536d` as of 12/12/26
 
 ## Tasks and Drivers
-To enable cooperative multitasking, the program is divided into five distinct tasks, each with a specified priority and period. The first two tasks are for the left and right motors, respectively, which have ownership of the motors and encoders and are responsible for reading from the encoders and establishing the conversion from requested velocity to duty cycle for the motors. The next task is the line following task controller, which interfaces with the IR sensor array and IMU and updates wheel velocity setpoints for the motor tasks for closed-loop line following. The wall detection task has ownership of the Ultrasonic sensor and is used to detect the wall during the course. The final task is the garbage collector task, which has the lowest priority and performs periodic garbage collection according to its scheduled period. Between these tasks, data is shared in the form of a shared dictionary object [`shared`]. 
+To enable cooperative multitasking, the program is divided into five distinct tasks, each with a specified priority and period. The first two tasks are for the left and right motors, respectively, which have ownership of the motors and encoders and are responsible for reading from the encoders and establishing the conversion from requested velocity to duty cycle for the motors. The next task is the line following task controller, which interfaces with the IR sensor array and IMU and updates wheel velocity setpoints for the motor tasks for closed-loop line following. The wall detection task has ownership of the Ultrasonic sensor and is used to measure distance to the wall while in the parking garage. The final task is the garbage collector task, which has the lowest priority and performs periodic garbage collection according to its scheduled period. Between these tasks, data is shared in the form of a shared dictionary object [`shared`]. 
 
 ## Python Source Code
 Table 1 includes a list of the Python source code used on the board for the final project implementation.
@@ -32,18 +32,17 @@ Table 1. List of Required Python Source Files and their Purpose
 | --- | --- | 
 |`motor.py`| Low-level DC motor driver. Used to control motor driver input pins and enable abstraction of motor control in the motor control tasks.  |
 |`encoder.py`| Low-level magnetic encoder driver. Used to read quadrature encoder output and calculate velocity and position from encoder counts.|
-|`taskuser.py`|User interface task. Used to process user inputs to start motor tests, coordinate logic, and provide output to the VCP following successful test execution. |
-|`taskmotor.py`|Motor interface task. Used to disable, enable, set PWM duty cycles for both DC motors, and read from the encoders using the low-level drivers. Generates lists of time, position, voltage, and velocity data for each run. |
+|`taskmotor.py`|Motor interface task. Used to disable, enable, set PWM duty cycles for both DC motors, and read from the encoders using the low-level drivers. Responsible for course navigation logic and motor state transitions.  |
 |`main.py`|Main program. Responsible for initializing motor, sensor, IMU, and encoder objects used in each task, loading the IMU & line calibration files, profiling tasks upon program completion, and running a cooperative priority scheduler to schedule tasks according to their periods and priorities. |
 |`taskline.py`|Line following task. Responsible for using / processing data from the IR sensor array and implementing a proportional controller to update motor velocity setpoints based on computed centroids for the lateral position.|
 |`linesensor.py`|Line sensor driver which interfaces with the IR sensor to read analog outputs and calibrate the array. Uses the calibration tools from line_calibration.py to save and load calibration data. |
 |`line_calibration.py`|Line calibration helper script. Includes methods for computing the centroid of the lateral position based on IR sensor measurements and loading, validating, and saving calibration data. Used in linesensor.|
 |`closedloop.py`|Closed-loop proportional-integral (PI) motor controller. Responsible for providing motor voltage actuation control signals based on the current angular velocity and setpoint.  Implements anti-windup for integral action and enforces voltage saturation limits. Used in taskmotor for inner-loop motor speed control. |
 |`imu.py`|IMU driver. Responsible for initializing I2C communication with the BNO055 IMU, reading registers, reporting euler angles, angular velocity vectors, and 3-axis accelerations vector from the IMU. Also used to initiate the IMU calibration sequence.|
-|`charcheck.py`|Python file for input validation for PWM duty cycle, proportional gain, integral gain, line-following gain, and desired velocity setpoint. |
+|`UltraSonic.py`| Low-level driver for the HC-SR04 Ultrasonic sensor. Used to periodically sample the Ultrasonic sensor and return computed distances to the motor task for obstacle avoidance.  |
 
 ## Setup and Startup Instructions
-Begin by activating the power "ON" switch on the power distribution board. To connect to the MCU, use a USB Type-B cable on the Shoe of Brian PCB USB input. The MCU uses COM4 at 115200 baud. To upload files to the board, locate the `PYBFLASH` drive once connected via USB and drop required files in the folder. Connect to the VCP through PuTTY, with Serial COM port selected. Perform a soft reset of the board (CTRL+D) to run the loaded `main.py` on the board. 
+Begin by activating the power "ON" switch on the power distribution board. To connect to the MCU, use a USB Type-B cable on the Shoe of Brian PCB USB input. The MCU uses the COM4 serial port at 115200 baud. To upload files to the board, locate the `PYBFLASH` drive once connected via USB and drop required files in the folder. Connect to the VCP through PuTTY, with Serial COM port selected. Perform a soft reset of the board (CTRL+D) to run the loaded `main.py` on the board. 
 
 ## Required Firmware & Libraries
 
@@ -172,6 +171,6 @@ The tasks use a shared dictionary for shared data. The data stored in `shared` a
 
 `"loop_complete": False # Boolean indicating loop traversal is complete`
 
-## Tested Behaviors and Known Failures
-The line following, lane changing (constant turn radius, 200mm distance), in-place pivoting, and course traversal (CP#0 - CP#8) have been verified as fully functional as of the latest commit checkpoint. At this point, the black bar can be detected at wheel speeds up to 10 rad/s, with a maximum overshoot distance of ~70mm at this speed once the bar is detected by the line sensors. Additional timing optimization may help reduce the overshoot or stopping distance. 
+## Tested Behaviors and Known Limitations
+Line following, lane changing (constant turn radius, 200mm lateral distance), in-place pivoting, and complete course traversal (CP#0 - CP#8) have been verified as fully functional as of the latest commit checkpoint. At this point, the black bar can be detected at wheel speeds up to 11 rad/s, with a maximum overshoot distance of ~70mm at this speed once the bar is detected by the line sensors. Additional timing optimization may help reduce the overshoot or stopping distance at higher speeds.
 
