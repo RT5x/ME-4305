@@ -42,6 +42,7 @@ Table 1. List of Required Python Source Files and their Purpose
 |`closedloop.py`|Closed-loop proportional-integral (PI) motor controller. Responsible for providing motor voltage actuation control signals based on the current angular velocity and setpoint.  Implements anti-windup for integral action and enforces voltage saturation limits. Used in taskmotor for inner-loop motor speed control. |
 |`imu.py`|IMU driver. Responsible for initializing I2C communication with the BNO055 IMU, reading registers, reporting euler angles, angular velocity vectors, and 3-axis accelerations vector from the IMU. Also used to initiate the IMU calibration sequence.|
 |`UltraSonic.py`| Low-level driver for the HC-SR04 Ultrasonic sensor. Used to periodically sample the Ultrasonic sensor and return computed distances to the motor task for obstacle avoidance.  |
+|`observer.py`| Tuned augmented disturbance observer used for estimating motor velocity for closed-loop motor control. |
 
 ## Setup and Startup Instructions
 Begin by activating the power "ON" switch on the power distribution board. To connect to the MCU, use a USB Type-B cable on the Shoe of Brian PCB USB input. The MCU uses the COM4 serial port at 115200 baud. To upload files to the board, locate the `PYBFLASH` drive once connected via USB and drop required files in the folder. Connect to the VCP through PuTTY, with Serial COM port selected. Perform a soft reset of the board (CTRL+D) to run the loaded `main.py` on the board. 
@@ -82,7 +83,7 @@ The tasks use a shared dictionary for shared data. The data stored in `shared` a
 | `request_line_follow` | `False` | Boolean indicating a request for line following |
 | `stop_line_follow` | `False` | Boolean indicating a request to stop line following |
 | `setpoint_delta` | `0.0` | Wheel angular velocity setpoint delta [rad/s] |
-| `imu_calibration_offsets` | `imu_calibration_offsets` | |
+| `imu_calibration_offsets` | `imu_calibration_offsets` | Stored offsets for the accelerometer axes after calibrating the IMU. |
 | `Kp_omega` | `0.6` | Yaw-rate feedback controller gain [(rad/s)/(rad/s)] |
 | `forward_speed_request` | `0.0` | Requested longitudinal velocity [m/s] |
 | `lane_change_yaw_rate` | `-4.0` | Yaw rate setpoint for turn request [rad/s] |
