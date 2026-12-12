@@ -125,3 +125,7 @@ The tasks use a shared dictionary for shared data. The data stored in `shared` a
 ## Tested Behaviors and Known Limitations
 Line following, lane changing (constant turn radius, 200mm lateral distance), in-place pivoting, and complete course traversal (CP#0 - CP#8) have been verified as fully functional as of the latest commit checkpoint. At this point, the black bar can be detected at wheel speeds up to 11 rad/s, with a maximum overshoot distance of ~70mm at this speed once the bar is detected by the line sensors. Additional timing optimization may help reduce the overshoot or stopping distance at higher speeds.
 
+## Demonstration Videos
+Recorded videos for several complete trial runs using the published source code can be found in the following Drive folder: https://drive.google.com/drive/folders/1YEgXSyf1Bh8eXgcmAbCSQ2Z4_ichedns?usp=sharing
+
+
