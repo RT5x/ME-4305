@@ -5,7 +5,7 @@ Team: Mecha13
 
 System firmware, drivers, and calibration files for a small differential drive line-sensing robot utilizing the STM-32 Nucleo MCU and external sensors for obstacle avoidance and autonomous navigation. 
 
-Link to project portfolio website: <INSERT LINK TO GITHUB PAGES SITE>
+Link to project portfolio website: https://rt5x.github.io/ME4305_TermProject.github.io/
 
 Last Update: December 12, 2026
 
