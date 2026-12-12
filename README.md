@@ -1,5 +1,6 @@
 ## ME 4305 Term Project | Fall 2026
 Author: Adam Ghatta
+
 Team: Mecha13
 
 System firmware, drivers, and calibration files for a small differential drive line-sensing robot utilizing the STM-32 Nucleo MCU and external sensors for obstacle avoidance and autonomous navigation. 
