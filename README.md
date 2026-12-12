@@ -58,104 +58,62 @@ If these files are not present on the board, the program in `main.py` will promp
 ## Task and Driver Interfaces (Shared Variables)
 The tasks use a shared dictionary for shared data. The data stored in `shared` and their default values are listed below:
 
-`"requested_effort": 0.0 # Open-loop duty cycle [%]`
-
-`"request_right": False # Request step response from right motor`
-
-`"request_left": False # Request step response from left motor`
-
-`"test_complete": False # Boolean indicating a test has completed`
-
-`"reset_test": None # Boolean indicating request to reset the test`
-
 `"motor_voltage": 0.0 # Applied motor voltage [V]`
-
 `"steady_state_velocity": 0.0 # Wheel velocity [rad/s]`
-
-`"interrupt_request": False # Boolean indicating interrupt request`
-
-`"velocity_values": [0] * n_samples # Recorded wheel velocities during step response [rad/s]`
-
-`"position_values": [0] * n_samples # Recorded wheel positions during step response [rad]`
-
-`"time_values": [0] * n_samples # Recorded elapsed time during step response [ms]`
-
-`"pause_test": False # Boolean indicating a request to pause the current test`
-
-`"exit": False # Boolean indicating request to exit current test`
-
-`"requested_setpoint": 0.0 # Wheel angular velocity reference value [rad/s]`
-
-`"setpoint_left": 0.0 # Left wheel velocity setpoint [rad/s]`
-
-`"sepoint_right": 0.0 # Right wheel velocity setpoint [rad/s]`
-
-`"Kp": 0.0 # Proportional gain for motor control [V/(rad/s)]`
-
-`"Ki": 0.0, # Integral gain for motor control [V/rad]`
-
-`"voltage_values": [0.0] * n_samples # Requested motor voltages [V]`
-
-`"setpoint_values": [0.0] * n_samples # Requested wheel angular velocity setpoints [rad/s]`
-
+`"interrupt_request": False # Boolean indicating an interrupt request`
+`"requested_setpoint": 9.0 # Wheel angular velocity reference value [rad/s]`
+`"requested_setpoint_lc": 10.0 # Lane change setpoint [rad/s]`
+`"requested_setpoint_lf": 10 # Line following setpoint [rad/s]`
+`"Kp": 0.6 # Proportional gain [V/(rad/s)]`
+`"Ki": 6.0 # Integral gain [V/rad]`
 `"test_status": "idle" # Indicator for test status`
-
-`"open_loop": None # Boolean indicating whether to run motors in open-loop mode`
-
-`"closed_loop": None # Booleam indicating whether to run motors in closed-loop mode`
-
-`"error_values": [0.0] * n_samples, # Closed-loop angular velocity errors [rad/s]`
-
-`"Kp_line": 0.0 # Line following gain [(rad/s)/mm]`
-
+`"Kp_line": 0.25 # Line following gain [(rad/s)/mm]`
+`"Ki_line": 1.0 # Line following integral gain [(rad/s)/(mm*s)]`
 `"white": [0]*13 # Line sensor white channels`
-
 `"black": [0]*13 # Line sensor black channels`
-
-`"setpoint_delta": 0.0 # Wheel angular velocity setpoint delta [rad/s]`
-
+`"setpoint_delta": 0.0 # Wheel angular velocity delta [rad/s]`
 `"request_line_follow": False # Boolean indicating a request for line following`
-
 `"stop_line_follow": False # Boolean indicating a request to stop line following`
-
-`"line_time_values": [0] * n_samples_line_following # Elapsed time for line following [ms]`
-
-`"line_centroid_values": [0] * n_samples_line_following # Computed centroids for line following [mm]`
-
-`"n_max_line": n_samples_line_following # Maximum number of samples to collect during line following test`
-
 `"setpoint_delta": 0.0 # Wheel angular velocity setpoint delta [rad/s]`
-
-`"n_collected_line": 0, # Number of centroids logged for line following`
-
 `"imu_calibration_offsets": imu_calibration_offsets`
-
-`"Kp_omega": 0.5 # Yaw-rate closed-loop controller gain [(rad/s)/(rad/s)]`
-
- `"forward_speed_request": 0.0 # Requested longitudinal velocity [m/s]`
-
-`"lane_change_yaw_rate": 0.0 # Yaw rate setpoint for turn request [rad/s]`
-
+`"Kp_omega": 0.6 # Yaw-rate feedback controller gain [(rad/s)/(rad/s)]`
+`"forward_speed_request": 0.0 # Requested longitudinal velocity [m/s]`
+`"lane_change_yaw_rate": -4.0 # Yaw rate setpoint for turn request [rad/s]`
 `"request_lane_change": False # Boolean indicating a request to lane change`
-
-`"lane_change_complete": False # Boolean indicating lane change complete`
-
-`"lane_change_midpoint_reached": False # Boolean indicating halfway through lane change`
-
-`"lane_change_in_progress": False # Boolean indicating lane change in progress`
-
-`"omega_L": 0.0, # Left wheel measured angular velocity [rad/s]`
-
-`"omega_R": 0.0, # Right wheel measured angular velocity [rad/s]`
-
-`"d_perp": 0.0, # IMU estimate of perpendicular distance traveled [m]`
-
-`"v_hat":0.0, # Computed forward speed estimate [m/s]`
-
-`"meas_yaw": 0.0, # Measured IMU yaw rate [rad/s]`
-
-`"meas_heading": 0.0 # Measured IMU heading [rad]`
+`"lane_change_complete": False # Boolean indicating lane change is complete`
+`"lane_change_midpoint_reached": False # Boolean indicating the lane-change midpoint was reached`
+`"lane_change_in_progress": False # Boolean indicating lane change is in progress`
+`"omega_L": 0.0 # Left wheel measured angular velocity [rad/s]`
+`"omega_R": 0.0 # Right wheel measured angular velocity [rad/s]`
+`"d_perp": 0.0 # IMU estimate of perpendicular distance traveled [m]`
+`"v_hat": 0.0 # Computed forward speed estimate [m/s]`
+`"meas_yaw": 0.0 # Measured IMU yaw rate [rad/s]`
+`"heading_start": 0.0 # Measured initial heading [radians]`
+`"delta_psi": 0.0 # Measured change in heading [radians]`
+`"meas_heading": 0.0 # Measured current heading [radians]`
+`"pivot_angle": 0.0 # Requested pivot angle [rad]`
+`"pivot_requested": False # Boolean indicating a pivot request`
+`"pivot_complete": False # Boolean indicating pivot completion`
+`"detect_wall": False # Boolean indicating a request to detect a wall`
+`"wall_detected": False # Boolean indicating a wall was detected`
+`"half_bar_detected": False # Boolean indicating a half bar was detected`
+`"black_bar_detected": False # Boolean indicating a black bar was detected`
+`"white_detected": False # Boolean indicating white was detected`
+`"pivot_in_progress": False # Boolean indicating a pivot is in progress`
+`"Kp_pivot": 15 # Pivot speed control gain [(rad/s)/rad]`
+`"Ki_pivot": 1 # Pivot integral gain [(rad/s)/(rad*s)]`
+`"requested_pivot_angle": 0.0 # Requested pivot angle [rad]`
+`"loop_entered": False # Boolean indicating the loop has been entered`
+`"pivot_done_left": True # Boolean indicating the left pivot is complete`
+`"pivot_done_right": True # Boolean indicating the right pivot is complete`
+`"loop_initial_heading": 0.0 # Initial heading for entering the loop [rad]`
+`"course_initial_heading": 0.0 # Initial heading establishing the course horizontal axis [rad]`
+`"t_white": 0.0 # Elapsed time for detected white background during line following [ms]`
+`"omega_L_est": 0.0 # Estimated left wheel angular velocity [rad/s]`
+`"omega_R_est": 0.0 # Estimated right wheel angular velocity [rad/s]`
+`"loop_angle": 0.0 # Accumulated heading through the loop [radians]`
+`"loop_complete": False # Boolean indicating loop traversal is complete`
 
 ## Tested Behaviors and Known Failures
-The line following, lane changing (constant turn radius, 200mm distance), in-place pivot, and course traversal have been verified as fully functional as of the latest commit checkpoint. At this point, the black bar can be detected at wheel speeds up to 10 rad/s, with a maximum overshoot distance of ~70mm at this speed once the bar is detected by the line sensors. Additional timing optimization may help reduce the overshoot or stopping distance. 
+The line following, lane changing (constant turn radius, 200mm distance), in-place pivoting, and course traversal (CP#0 - CP#8) have been verified as fully functional as of the latest commit checkpoint. At this point, the black bar can be detected at wheel speeds up to 10 rad/s, with a maximum overshoot distance of ~70mm at this speed once the bar is detected by the line sensors. Additional timing optimization may help reduce the overshoot or stopping distance. 
 
