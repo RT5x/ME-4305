@@ -59,59 +59,113 @@ If these files are not present on the board, the program in `main.py` will promp
 The tasks use a shared dictionary for shared data. The data stored in `shared` and their default values are listed below:
 
 `"motor_voltage": 0.0 # Applied motor voltage [V]`
+
 `"steady_state_velocity": 0.0 # Wheel velocity [rad/s]`
+
 `"interrupt_request": False # Boolean indicating an interrupt request`
+
 `"requested_setpoint": 9.0 # Wheel angular velocity reference value [rad/s]`
+
 `"requested_setpoint_lc": 10.0 # Lane change setpoint [rad/s]`
+
 `"requested_setpoint_lf": 10 # Line following setpoint [rad/s]`
+
 `"Kp": 0.6 # Proportional gain [V/(rad/s)]`
+
 `"Ki": 6.0 # Integral gain [V/rad]`
+
 `"test_status": "idle" # Indicator for test status`
+
 `"Kp_line": 0.25 # Line following gain [(rad/s)/mm]`
+
 `"Ki_line": 1.0 # Line following integral gain [(rad/s)/(mm*s)]`
+
 `"white": [0]*13 # Line sensor white channels`
+
 `"black": [0]*13 # Line sensor black channels`
+
 `"setpoint_delta": 0.0 # Wheel angular velocity delta [rad/s]`
+
 `"request_line_follow": False # Boolean indicating a request for line following`
+
 `"stop_line_follow": False # Boolean indicating a request to stop line following`
+
 `"setpoint_delta": 0.0 # Wheel angular velocity setpoint delta [rad/s]`
+
 `"imu_calibration_offsets": imu_calibration_offsets`
+
 `"Kp_omega": 0.6 # Yaw-rate feedback controller gain [(rad/s)/(rad/s)]`
+
 `"forward_speed_request": 0.0 # Requested longitudinal velocity [m/s]`
+
 `"lane_change_yaw_rate": -4.0 # Yaw rate setpoint for turn request [rad/s]`
+
 `"request_lane_change": False # Boolean indicating a request to lane change`
+
 `"lane_change_complete": False # Boolean indicating lane change is complete`
+
 `"lane_change_midpoint_reached": False # Boolean indicating the lane-change midpoint was reached`
+
 `"lane_change_in_progress": False # Boolean indicating lane change is in progress`
+
 `"omega_L": 0.0 # Left wheel measured angular velocity [rad/s]`
+
 `"omega_R": 0.0 # Right wheel measured angular velocity [rad/s]`
+
 `"d_perp": 0.0 # IMU estimate of perpendicular distance traveled [m]`
+
 `"v_hat": 0.0 # Computed forward speed estimate [m/s]`
+
 `"meas_yaw": 0.0 # Measured IMU yaw rate [rad/s]`
+
 `"heading_start": 0.0 # Measured initial heading [radians]`
+
 `"delta_psi": 0.0 # Measured change in heading [radians]`
+
 `"meas_heading": 0.0 # Measured current heading [radians]`
+
 `"pivot_angle": 0.0 # Requested pivot angle [rad]`
+
 `"pivot_requested": False # Boolean indicating a pivot request`
+
 `"pivot_complete": False # Boolean indicating pivot completion`
+
 `"detect_wall": False # Boolean indicating a request to detect a wall`
+
 `"wall_detected": False # Boolean indicating a wall was detected`
+
 `"half_bar_detected": False # Boolean indicating a half bar was detected`
+
 `"black_bar_detected": False # Boolean indicating a black bar was detected`
+
 `"white_detected": False # Boolean indicating white was detected`
+
 `"pivot_in_progress": False # Boolean indicating a pivot is in progress`
+
 `"Kp_pivot": 15 # Pivot speed control gain [(rad/s)/rad]`
+
 `"Ki_pivot": 1 # Pivot integral gain [(rad/s)/(rad*s)]`
+
 `"requested_pivot_angle": 0.0 # Requested pivot angle [rad]`
+
 `"loop_entered": False # Boolean indicating the loop has been entered`
+
 `"pivot_done_left": True # Boolean indicating the left pivot is complete`
+
 `"pivot_done_right": True # Boolean indicating the right pivot is complete`
+
 `"loop_initial_heading": 0.0 # Initial heading for entering the loop [rad]`
+
 `"course_initial_heading": 0.0 # Initial heading establishing the course horizontal axis [rad]`
+
 `"t_white": 0.0 # Elapsed time for detected white background during line following [ms]`
+
 `"omega_L_est": 0.0 # Estimated left wheel angular velocity [rad/s]`
+
 `"omega_R_est": 0.0 # Estimated right wheel angular velocity [rad/s]`
+
 `"loop_angle": 0.0 # Accumulated heading through the loop [radians]`
+
 `"loop_complete": False # Boolean indicating loop traversal is complete`
 
 ## Tested Behaviors and Known Failures
