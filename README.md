@@ -9,7 +9,7 @@ Link to project portfolio website: <INSERT LINK TO GITHUB PAGES SITE>
 
 ## Project Overview
 
-This project focuses on the development and programming of a small differential-drive robot used to perform autonomous navigation through a pre-defined track. The robot is capable of line following, obstacle avoidance, advanced maneuvers, in-place pivoting, lane changing, and distance tracking. The project strategy implementation, hardware & sensors used, and firmware overview are explained in further detail below.
+This project focuses on the development and programming of a small differential-drive robot used to perform autonomous navigation through a pre-defined track. The robot is capable of line following, obstacle avoidance, advanced maneuvers, in-place pivoting, lane changing, and distance tracking. The project strategy implementation, hardware & sensors used, and firmware overview are described in further detail below.
 
 ## Hardware and MCU Wiring
 
@@ -24,8 +24,8 @@ The latest checkpoint for the working code can be found under the following Git 
 ## Tasks and Drivers
 To enable cooperative multitasking, the program is divided into five distinct tasks, each with a specified priority and period. The first two tasks are for the left and right motors, respectively, which have ownership of the motors and encoders and are responsible for reading from the encoders and establishing the conversion from requested velocity to duty cycle for the motors. The next task is the line following task controller, which interfaces with the IR sensor array and IMU and updates wheel velocity setpoints for the motor tasks for closed-loop line following. The wall detection task has ownership of the Ultrasonic sensor and is used to detect the wall during the course. The final task is the garbage collector task, which has the lowest priority and performs periodic garbage collection according to its scheduled period. Between these tasks, data is shared in the form of a shared dictionary object [`shared`]. 
 
-## File Purpose List
-Table 1 includes a list of the Python source files used in the current implementation. 
+## Python Source Code
+Table 1 includes a list of the Python source code used on the board for the final project implementation.
 
 Table 1. List of Required Python Source Files and their Purpose
 | Source File Name | Purpose | 
