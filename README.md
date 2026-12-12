@@ -1,15 +1,19 @@
-# ME 4305 Term Project | Fall 2026
+## ME 4305 Term Project | Fall 2026
 Author: Adam Ghatta
-
-Link to project portfolio website: <INSERT LINK TO GITHUB PAGES SITE>
 
 System firmware, drivers, and calibration files for a small differential drive line-sensing robot utilizing the STM-32 Nucleo MCU. 
 
 Last Update: December 11, 2026
 
+Link to project portfolio website: <INSERT LINK TO GITHUB PAGES SITE>
+
+## Project Overview
+
+This project focuses on the development and programming of a small differential-drive robot used to perform autonomous navigation through a pre-defined track. The robot is capable of line following, obstacle avoidance, advanced maneuvers, in-place pivoting, lane changing, and distance tracking. The project strategy implementation, hardware & sensors used, and firmware overview are explained in further detail below.
+
 ## Hardware and MCU Wiring
 
-The Romi robot includes an STM32 Nucleo development board, which features an ARM-based microprocessor, multiple general-purpose digital I/O pins, timers, PWM control, and supports both I2C & SPI communication protocols for interfacing with peripheral devices. Two DC gearmotors were used with Texas Instruments DRV8838 motor drivers for motor PWM control. Two magnetic encoders with 3-pole-pair magnetic discs and Hall effect sensors provide 12 counts per revolution (CPR) resolution for the rotation of the motor before the gear reduction. Analog outputs from a 13-Channel, 4mm Pitch QTR-HD-13A Reflectance Sensor Array [Pololu robotics] were connected to STM32 Nucleo ADC input pins for sensing reflectance changes between black and white lines. The Bosch BNO055 IMU is used to collect data for 3D angular velocity, orientation, and acceleration. 
+The Romi robot includes an STM32 Nucleo development board, which features an ARM-based microprocessor, multiple general-purpose digital I/O pins, timers, PWM control, and supports both I2C & SPI communication protocols for interfacing with peripheral devices. Two DC gearmotors were used with Texas Instruments DRV8838 motor drivers for motor PWM control. Two magnetic encoders with 3-pole-pair magnetic discs and Hall effect sensors provide 12 counts per revolution (CPR) resolution for the rotation of the motor before the gear reduction. Analog outputs from a 13-Channel, 4mm Pitch QTR-HD-13A Reflectance Sensor Array [Pololu robotics] were connected to STM32 Nucleo ADC input pins for sensing reflectance changes between black and white lines. The Bosch BNO055 IMU is used to collect data for 3D angular velocity, orientation, and acceleration. The HC-SR04 ultrasonic sensor is used for detecting distance to the wall in the parking garage.
 The most recent wiring for MCU GPIO pins and peripheral devices can be found here:
 https://cpslo-my.sharepoint.com/:x:/g/personal/aghatta_calpoly_edu/IQDVM8GvdNa3Rbg65H17sf7KAY-dcKs4VrpVhZdf6ycKp9g?e=gZIc0P
 
@@ -18,10 +22,10 @@ The latest checkpoint for the working code can be found under the following Git 
 - Commit: `6bd7923` as of 12/11/26
 
 ## Tasks and Drivers
-The source code includes five scheduled tasks. To enable cooperative multitasking, the program is divided into four distinct tasks, each with a specified priority and period. The first two tasks are for the left and right motors, respectively, which have ownership of the motors and encoders and are responsible for reading from the encoders and establishing the conversion from requested velocity to duty cycle for the motors. The next task is the line following task controller, which interfaces with the IR sensor array and IMU and updates wheel velocity setpoints for the motor tasks for closed-loop line following. The user interface task, which has sole ownership of the Virtual COM Port (VCP), and is responsible for processing user input and writing program output to the VCP. The final task is the garbage collector task, which has the lowest priority and performs periodic garbage collection according to its scheduled period. Between these tasks, data is shared in the form of a shared dictionary object [`shared`]. 
+To enable cooperative multitasking, the program is divided into five distinct tasks, each with a specified priority and period. The first two tasks are for the left and right motors, respectively, which have ownership of the motors and encoders and are responsible for reading from the encoders and establishing the conversion from requested velocity to duty cycle for the motors. The next task is the line following task controller, which interfaces with the IR sensor array and IMU and updates wheel velocity setpoints for the motor tasks for closed-loop line following. The wall detection task has ownership of the Ultrasonic sensor and is used to detect the wall during the course. The final task is the garbage collector task, which has the lowest priority and performs periodic garbage collection according to its scheduled period. Between these tasks, data is shared in the form of a shared dictionary object [`shared`]. 
 
 ## File Purpose List
-Table 1 includes a list of the Python source files used in the current implementation. Note that the PC-side automation script `PC_auto_plotter_closed_loop.py` is not required for the system to run on the MCU.
+Table 1 includes a list of the Python source files used in the current implementation. 
 
 Table 1. List of Required Python Source Files and their Purpose
 | Source File Name | Purpose | 
