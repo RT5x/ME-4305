@@ -34,7 +34,7 @@ Table 1. List of Required Python Source Files and their Purpose
 | --- | --- | 
 |`motor.py`| Low-level DC motor driver. Used to control motor driver input pins and enable abstraction of motor control in the motor control tasks.  |
 |`encoder.py`| Low-level magnetic encoder driver. Used to read quadrature encoder output and calculate velocity and position from encoder counts.|
-|`taskmotor.py`|Motor interface task. Used to disable, enable, set PWM duty cycles for both DC motors, and read from the encoders using the low-level drivers. Responsible for course navigation logic and motor state transitions.  |
+|`taskmotor.py`| Motor interface task. Used to disable, enable, set PWM duty cycles for both DC motors, and read from the encoders using the low-level drivers. Responsible for course navigation logic and motor state transitions.  |
 |`main.py`|Main program. Responsible for initializing motor, sensor, IMU, and encoder objects used in each task, loading the IMU & line calibration files, profiling tasks upon program completion, and running a cooperative priority scheduler to schedule tasks according to their periods and priorities. |
 |`taskline.py`|Line following task. Responsible for using / processing data from the IR sensor array and implementing a proportional controller to update motor velocity setpoints based on computed centroids for the lateral position.|
 |`linesensor.py`|Line sensor driver which interfaces with the IR sensor to read analog outputs and calibrate the array. Uses the calibration tools from line_calibration.py to save and load calibration data. |
