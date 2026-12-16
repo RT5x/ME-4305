@@ -8,7 +8,7 @@ System firmware, drivers, and calibration files for a small differential drive l
 
 Link to project portfolio website: https://rt5x.github.io/ME4305_TermProject.github.io/
 
-Last Update: December 12, 2026
+Last Update: December 16, 2026
 
 ## Project Overview
 
