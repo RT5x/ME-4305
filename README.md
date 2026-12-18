@@ -8,7 +8,7 @@ System firmware, drivers, and calibration files for a small differential drive l
 
 Link to project portfolio website: https://rt5x.github.io/ME4305_TermProject.github.io/
 
-Last Update: December 16, 2026
+Last Update: December 18, 2026
 
 ## Project Overview
 
@@ -38,10 +38,10 @@ Table 1. List of Required Python Source Files and their Purpose
 |`taskmotor.py`| Motor interface task. Used to disable, enable, set PWM duty cycles for both DC motors, and read from the encoders using the low-level drivers. Responsible for course navigation logic and motor state transitions.  |
 |`main.py`|Main program. Responsible for initializing motor, sensor, IMU, and encoder objects used in each task, loading the IMU & line calibration files, profiling tasks upon program completion, and running a cooperative priority scheduler to schedule tasks according to their periods and priorities. |
 |`taskline.py`|Line following task. Responsible for using / processing data from the IR sensor array and implementing a proportional controller to update motor velocity setpoints based on computed centroids for the lateral position.|
-|`linesensor.py`|Line sensor driver which interfaces with the IR sensor to read analog outputs and calibrate the array. Uses the calibration tools from line_calibration.py to save and load calibration data. |
+|`linesensor.py`|Line sensor driver which interfaces with the IR sensor to read analog outputs and calibrate the array. Uses the calibration tools from `line_calibration.py` to save and load calibration data. |
 |`line_calibration.py`|Line calibration helper script. Includes methods for computing the centroid of the lateral position based on IR sensor measurements and loading, validating, and saving calibration data. Used in linesensor.|
 |`closedloop.py`|Closed-loop proportional-integral (PI) motor controller. Responsible for providing motor voltage actuation control signals based on the current angular velocity and setpoint.  Implements anti-windup for integral action and enforces voltage saturation limits. Used in taskmotor for inner-loop motor speed control. |
-|`imu.py`|IMU driver. Responsible for initializing I2C communication with the BNO055 IMU, reading registers, reporting euler angles, angular velocity vectors, and 3-axis accelerations vector from the IMU. Also used to initiate the IMU calibration sequence.|
+|`imu.py`|IMU driver. Responsible for initializing I2C communication with the BNO055 IMU, reading registers, reporting euler angles, angular velocity vectors, and 3-axis acceleration vectors from the IMU. Also used to initiate the IMU calibration sequence.|
 |`UltraSonic.py`| Low-level driver for the HC-SR04 Ultrasonic sensor. Used to periodically sample the Ultrasonic sensor and return computed distances to the motor task for obstacle avoidance.  |
 |`observer.py`| Tuned augmented disturbance observer used for estimating motor velocity for closed-loop motor control. |
 
